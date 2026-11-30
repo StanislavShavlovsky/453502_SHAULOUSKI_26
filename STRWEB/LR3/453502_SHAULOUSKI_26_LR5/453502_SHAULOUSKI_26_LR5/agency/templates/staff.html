@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Управление сотрудниками — EliteEstate{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="Таблица сотрудников агентства EliteEstate — управление, премирование, поиск.">
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/contacts.css' %}">
+{% endblock %}
+
+{% block page_nav %}
+    <nav aria-label="Навигация по разделам страницы">
+        <ul>
+            <li><a href="#section-staff-table">Управление персоналом</a></li>
+        </ul>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <nav aria-label="Хлебные крошки">
+        <ol>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li><a href="{% url 'contacts' %}">Контакты</a></li>
+            <li aria-current="page">Управление сотрудниками</li>
+        </ol>
+    </nav>
+
+    <h2>Управление сотрудниками</h2>
+    <p>Интерактивная таблица для работы с персоналом агентства.</p>
+
+    <hr>
+
+    <section id="section-staff-table" aria-labelledby="staff-table-heading">
+        <h3 id="staff-table-heading" hidden>Список сотрудников</h3>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; gap: 10px;">
+                <input type="text" id="staff-search" placeholder="Поиск по ФИО или должности..." style="padding: 8px 12px; border: 1px solid #dfd2af; border-radius: 4px; width: 250px;">
+                <button type="button" id="staff-search-btn" class="btn-search" style="background: #112340; color: #fff; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer;">Найти</button>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button type="button" id="btn-reward" style="background: var(--color-accent); color: #112340; border: none; padding: 8px 15px; border-radius: 4px; font-weight: 700; cursor: pointer;">⭐ Премировать выбранных</button>
+                <button type="button" id="btn-show-add-form" style="background: #112340; color: #fff; border: 1px solid #112340; padding: 8px 15px; border-radius: 4px; cursor: pointer;">+ Добавить сотрудника</button>
+            </div>
+        </div>
+
+        <div id="add-staff-form" style="display: none; background: #fbf9f4; padding: 20px; border: 1px solid #dfd2af; border-radius: 6px; margin-bottom: 20px;">
+            <h4>Новый сотрудник</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <input type="text" id="new-name" placeholder="ФИО *" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <input type="text" id="new-position" placeholder="Должность *" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <input type="email" id="new-email" placeholder="Email *" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <input type="text" id="new-phone" placeholder="Телефон *" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <input type="url" id="new-url" placeholder="URL профиля (http://... .php/.html) *" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <input type="text" id="new-photo" placeholder="URL фото (необязательно)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            <div id="form-errors" style="color: red; font-size: 0.85rem; margin-bottom: 10px;"></div>
+            <button type="button" id="btn-submit-staff" style="background: var(--gradient-gold); color: #112340; border: none; padding: 10px 20px; border-radius: 4px; font-weight: 700; cursor: pointer;" disabled>Добавить в таблицу</button>
+        </div>
+
+        <div id="reward-result" style="display: none; background: #e8f5e9; color: #2e7d32; padding: 15px; border-left: 4px solid #2e7d32; margin-bottom: 15px; font-weight: 500;"></div>
+
+        <div style="overflow-x: auto;">
+            <table id="staff-table" style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                <thead>
+                    <tr>
+                        <th style="padding: 10px; border: 1px solid #dfd2af; background: #112340; color: #fff; cursor: pointer; width: 40px; text-align: center;" data-sort="check"><input type="checkbox" id="select-all-staff" style="cursor: pointer;"></th>
+                        <th style="padding: 10px; border: 1px solid #dfd2af; background: #112340; color: #fff; width: 80px; text-align: center;">Фото</th>
+                        <th style="padding: 10px; border: 1px solid #dfd2af; background: #112340; color: #fff; cursor: pointer;" data-sort="name">ФИО ↕</th>
+                        <th style="padding: 10px; border: 1px solid #dfd2af; background: #112340; color: #fff; cursor: pointer;" data-sort="position">Должность ↕</th>
+                        <th style="padding: 10px; border: 1px solid #dfd2af; background: #112340; color: #fff; cursor: pointer;" data-sort="email">Email ↕</th>
+                        <th style="padding: 10px; border: 1px solid #dfd2af; background: #112340; color: #fff; cursor: pointer;" data-sort="phone">Телефон ↕</th>
+                    </tr>
+                </thead>
+                <tbody id="staff-table-body">
+                </tbody>
+            </table>
+        </div>
+
+        <div id="staff-details" style="background: #fbf9f4; padding: 15px; border: 1px dashed #dfd2af; border-radius: 6px; display: none;">
+            <h4>Детали сотрудника:</h4>
+            <div id="staff-details-content"></div>
+        </div>
+
+        <div id="staff-pagination" style="display: flex; gap: 5px; justify-content: center; margin-top: 15px;"></div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const NO_PHOTO_URL = "{% static 'images/no-photo.png' %}";
+    const initialEmployees = [
+        {% for emp in employees %}
+        {
+            id: "{{ emp.id }}",
+            name: "{{ emp.user.get_full_name|default:emp.user.username|escapejs }}",
+            position: "{{ emp.position|escapejs }}",
+            email: "{{ emp.user.email|default:''|escapejs }}",
+            phone: "{{ emp.phone|default:''|escapejs }}",
+            photo: "{% if emp.photo %}{{ emp.photo.url|escapejs }}{% else %}{% static 'images/no-photo.png' %}{% endif %}"
+        },
+        {% endfor %}
+    ];
+</script>
+<script src="{% static 'js/staff-table.js' %}"></script>
+{% endblock %}

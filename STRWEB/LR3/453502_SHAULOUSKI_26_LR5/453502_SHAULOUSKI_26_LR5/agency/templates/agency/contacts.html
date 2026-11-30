@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Контакты и сотрудники — {{ company_info.name|default:'EliteEstate' }}{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="Контакты и сотрудники агентства недвижимости EliteEstate — адрес офиса, телефоны, карта проезда.">
+    <meta name="keywords" content="контакты, сотрудники, риелторы, телефоны, EliteEstate">
+    <meta property="og:title" content="Контакты — {{ company_info.name|default:'EliteEstate' }}">
+    <meta property="og:description" content="Профессиональная команда EliteEstate всегда готова помочь вам в сфере недвижимости.">
+    <meta property="og:type" content="website">
+    {% if company_info.logo %}
+        <meta property="og:image" content="{{ company_info.logo.url }}">
+    {% endif %}
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/contacts.css' %}">
+{% endblock %}
+
+{% block page_nav %}
+    <nav aria-label="Навигация по разделам страницы">
+        <ul>
+            <li><a href="#section-info">Контакты</a></li>
+            <li><a href="#section-map">Карта</a></li>
+            <li><a href="#section-staff">Сотрудники</a></li>
+            <li><a href="#section-schedule">Режим работы</a></li>
+        </ul>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <nav aria-label="Хлебные крошки">
+        <ol>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li aria-current="page">Контакты</li>
+        </ol>
+    </nav>
+
+    <h2>Контакты и сотрудники агентства</h2>
+
+    <section id="section-info" aria-labelledby="info-heading">
+        <h3 id="info-heading">Как с нами связаться</h3>
+        <address>
+            <p><strong>Адрес офиса:</strong> г. Минск, ул. Платонова, д. 39</p>
+            <p><strong>Инфолиния:</strong> <a href="tel:+375291234567">+375 (29) 123-45-67</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@eliteestate.by">info@eliteestate.by</a></p>
+            <p><strong>Сайт:</strong> <a href="{% url 'home' %}">eliteestate.by</a></p>
+        </address>
+        <p>Мы всегда рады помочь вам с выбором недвижимости. Обращайтесь к нашим менеджерам для консультации.</p>
+    </section>
+
+    <hr>
+
+    <section id="section-map" aria-labelledby="map-heading">
+        <h3 id="map-heading">Мы на карте</h3>
+        <figure>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2350.288282386345!2d27.558832!3d53.900601!2m3!1f0!1f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTPCsDU0JzAyLjIiTiAyN8KwMzMnMzEuOCJF!5e0!3m2!1sru!2sby!4v1600000000000!5m2!1sru!2sby" width="720" height="450" title="Карта: офис EliteEstate, ул. Платонова, д. 39, Минск" allowfullscreen loading="lazy"></iframe>
+            <figcaption>Офис агентства расположен по адресу: г. Минск, ул. Платонова, д. 39</figcaption>
+        </figure>
+        <p><a href="https://www.google.com/maps?q=Минск,+ул.+Платонова,+39" target="_blank" rel="noopener">Открыть в Google Картах →</a></p>
+    </section>
+
+    <hr>
+
+    <section id="section-staff" aria-labelledby="staff-heading">
+        <h3 id="staff-heading">Наша команда</h3>
+        {% if employees %}
+        <div class="staff-flex">
+            {% for emp in employees %}
+            <article class="staff-card">
+                <div class="staff-card__photo">
+                    {% if emp.photo %}
+                        <img src="{{ emp.photo.url }}" alt="Фото сотрудника {{ emp.user.get_full_name|default:emp.user.username }}" loading="lazy">
+                    {% else %}
+                        <img src="{% static 'images/no-photo.png' %}" alt="Фото отсутствует" loading="lazy">
+                    {% endif %}
+                </div>
+                <div class="staff-card__info">
+                    <h4 class="staff-card__name">{{ emp.user.get_full_name|default:emp.user.username }}</h4>
+                    <p class="staff-card__position">{{ emp.position }}</p>
+                    <p class="staff-card__desc">{{ emp.job_description|default:"Описание обязанностей не указано." }}</p>
+                    <ul class="staff-card__contacts">
+                        {% if emp.phone %}
+                        <li><span class="staff-card__icon" aria-hidden="true">📞</span><a href="tel:{{ emp.phone }}">{{ emp.phone }}</a></li>
+                        {% endif %}
+                        {% if emp.user.email %}
+                        <li><span class="staff-card__icon" aria-hidden="true">✉️</span><a href="mailto:{{ emp.user.email }}">{{ emp.user.email }}</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="staff-total">Всего сотрудников: <strong>{{ employees|length }}</strong></p>
+        {% else %}
+        <p><em>Список сотрудников пока пуст.</em></p>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    <section id="section-schedule" aria-labelledby="schedule-heading">
+        <h3 id="schedule-heading">Режим работы офиса</h3>
+        <table border="1">
+            <caption>График работы агентства</caption>
+            <thead>
+                <tr>
+                    <th id="s-day" scope="col">День недели</th>
+                    <th id="s-hours" scope="col">Часы работы</th>
+                    <th id="s-break" scope="col">Перерыв</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td headers="s-day">Понедельник — Пятница</td><td headers="s-hours">09:00 — 19:00</td><td headers="s-break">13:00 — 14:00</td></tr>
+                <tr><td headers="s-day">Суббота</td><td headers="s-hours">10:00 — 16:00</td><td headers="s-break">—</td></tr>
+                <tr><td headers="s-day">Воскресенье</td><td headers="s-hours">Выходной</td><td headers="s-break">—</td></tr>
+            </tbody>
+            <tfoot>
+                <tr><td colspan="3" headers="s-day">Инфолиния работает <strong>круглосуточно</strong>.</td></tr>
+            </tfoot>
+        </table>
+    </section>
+{% endblock %}

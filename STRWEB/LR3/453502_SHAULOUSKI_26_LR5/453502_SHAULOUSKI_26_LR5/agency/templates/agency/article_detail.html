@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ article.title }} — EliteEstate{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="{{ article.short_description|default:article.title }}">
+    <meta name="keywords" content="{{ article.title }}, новости недвижимости, EliteEstate">
+    <meta property="og:title" content="{{ article.title }} — EliteEstate">
+    <meta property="og:description" content="{{ article.short_description|default:article.content|truncatewords:20 }}">
+    <meta property="og:type" content="article">
+    {% if article.image %}
+        <meta property="og:image" content="{{ article.image.url }}">
+    {% endif %}
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/articles.css' %}">
+{% endblock %}
+
+{% block content %}
+    <nav aria-label="Хлебные крошки">
+        <ol>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li><a href="{% url 'news' %}">Новости</a></li>
+            <li aria-current="page">{{ article.title }}</li>
+        </ol>
+    </nav>
+
+    <article>
+        <header>
+            <h2>{{ article.title }}</h2>
+            <p>
+                Опубликовано:
+                <time datetime="{{ article.published_date|date:'Y-m-d' }}">{{ article.published_date|date:"d.m.Y" }}</time>
+            </p>
+        </header>
+
+        {% if article.image %}
+        <figure>
+            <img src="{{ article.image.url }}" alt="Иллюстрация к новости «{{ article.title }}»" width="800" loading="lazy">
+            <figcaption>{{ article.title }}</figcaption>
+        </figure>
+        {% endif %}
+
+        {% if article.short_description %}
+        <section aria-labelledby="summary-heading">
+            <h3 id="summary-heading">Краткое содержание</h3>
+            <p><strong>{{ article.short_description }}</strong></p>
+        </section>
+        {% endif %}
+
+        <section aria-labelledby="content-heading">
+            <h3 id="content-heading">Полный текст</h3>
+            <div>{{ article.content|linebreaks }}</div>
+        </section>
+
+        {% if perms.agency.change_article or perms.agency.delete_article %}
+        <footer>
+            <p>
+                {% if perms.agency.change_article %}
+                    <a href="{% url 'article_update' article.pk %}">Редактировать</a> |
+                {% endif %}
+                {% if perms.agency.delete_article %}
+                    <a href="{% url 'article_delete' article.pk %}">Удалить</a>
+                {% endif %}
+            </p>
+        </footer>
+        {% endif %}
+    </article>
+
+    <hr>
+
+    <nav aria-label="Навигация по новостям">
+        <p><a href="{% url 'news' %}">← Все новости</a></p>
+    </nav>
+{% endblock %}

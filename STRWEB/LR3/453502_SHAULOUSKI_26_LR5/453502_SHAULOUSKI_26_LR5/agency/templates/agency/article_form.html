@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ action }} новость — EliteEstate{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="{{ action }} новость — EliteEstate.">
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/article_form.css' %}">
+{% endblock %}
+
+{% block content %}
+    <nav aria-label="Хлебные крошки">
+        <ol>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li><a href="{% url 'news' %}">Новости</a></li>
+            <li aria-current="page">{{ action }} новость</li>
+        </ol>
+    </nav>
+
+    <article>
+        <header>
+            <h2>{{ action }} новость</h2>
+            <p>Заполните форму. Поля со звёздочкой обязательны.</p>
+        </header>
+
+        {% if form.errors %}
+        <section role="alert" aria-labelledby="form-error-heading">
+            <h3 id="form-error-heading">Ошибки в форме</h3>
+            <ul>
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <li>{{ field }}: {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            <fieldset>
+                <legend>Основная информация</legend>
+                <p>
+                    <label for="id_title">Заголовок *:</label>
+                    <input type="text" id="id_title" name="title" value="{{ form.title.value|default:'' }}" minlength="5" maxlength="200" placeholder="Введите заголовок новости" title="От 5 до 200 символов" required>
+                </p>
+                <p>
+                    <label for="id_short_description">Краткое содержание (одно предложение):</label>
+                    <textarea id="id_short_description" name="short_description" rows="2" maxlength="255" placeholder="Краткое содержание для ленты новостей">{{ form.short_description.value|default:'' }}</textarea>
+                </p>
+                <p>
+                    <label for="id_content">Полный текст *:</label>
+                    <textarea id="id_content" name="content" rows="10" minlength="20" placeholder="Полный текст новости" required>{{ form.content.value|default:'' }}</textarea>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Изображение</legend>
+                {% if form.instance.image %}
+                <figure>
+                    <img src="{{ form.instance.image.url }}" alt="Текущее изображение новости" width="200" loading="lazy">
+                    <figcaption>Текущее изображение (можно заменить)</figcaption>
+                </figure>
+                {% endif %}
+                <p>
+                    <label for="id_image">Загрузить изображение:</label>
+                    <input type="file" id="id_image" name="image" accept="image/png, image/jpeg, image/webp" title="Форматы: PNG, JPEG, WEBP">
+                </p>
+            </fieldset>
+
+            <p>
+                <button type="submit">Сохранить</button>
+                <a href="{% url 'news' %}"><button type="button">Отмена</button></a>
+            </p>
+        </form>
+    </article>
+{% endblock %}

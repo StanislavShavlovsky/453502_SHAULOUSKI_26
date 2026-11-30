@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ООП Задание (Вариант 26) — EliteEstate{% endblock %}
+
+{% block content %}
+    <nav aria-label="Хлебные крошки">
+        <ol>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li aria-current="page">ООП (Вариант 26)</li>
+        </ol>
+    </nav>
+
+    <h2>ООП: Жители Витебской области</h2>
+    <p>Добавьте жителей и найдите двух человек из разных городов с одинаковым адресом.</p>
+
+    <hr>
+
+    <div style="margin-bottom: 20px; padding: 10px; background: #fbf9f4; border-radius: 6px;">
+        <strong>Выберите реализацию: </strong>
+        <label style="margin-left: 10px; cursor: pointer;">
+            <input type="radio" name="oop-mode" value="prototype" checked> Прототипное наследование
+        </label>
+        <label style="margin-left: 10px; cursor: pointer;">
+            <input type="radio" name="oop-mode" value="class"> Классы (ES6)
+        </label>
+    </div>
+
+    <fieldset style="margin-bottom: 20px; border: 1px solid #dfd2af; padding: 15px; border-radius: 6px;">
+        <legend style="font-weight: bold; padding: 0 5px;">Добавить жителя</legend>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+            <input type="text" id="inp-surname" placeholder="Фамилия *" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            <input type="text" id="inp-city" placeholder="Город *" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            <input type="text" id="inp-street" placeholder="Улица *" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            <input type="text" id="inp-house" placeholder="Дом *" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            <input type="text" id="inp-apartment" placeholder="Квартира *" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+        <button type="button" id="btn-add-person" style="background: #112340; color: #fff; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Добавить в список</button>
+    </fieldset>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+            <h3>Все добавленные жители</h3>
+            <ul id="list-residents" style="background: #fbf9f4; padding: 15px; border-radius: 6px; min-height: 100px; border: 1px solid #dfd2af; list-style-type: none;">
+                <li style="color: gray; font-style: italic;">Список пуст...</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Результат решения задачи</h3>
+            <div id="task-result" style="background: #fbf9f4; padding: 15px; border-radius: 6px; min-height: 100px; border: 1px solid #dfd2af;">
+                <button type="button" id="btn-solve" style="background: var(--gradient-gold); color: #112340; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; margin-bottom: 10px;">Найти совпадения</button>
+                <div id="result-text" style="color: #112340; font-weight: 500;"></div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/oop-prototype.js' %}"></script>
+<script src="{% static 'js/oop-class.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Проверка возраста — EliteEstate{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="Лабораторная работа: расчет возраста и дня недели.">
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block page_nav %}
+    <nav aria-label="Навигация по разделам страницы">
+        <ul>
+            <li><a href="#age-check-section">Калькулятор возраста</a></li>
+        </ul>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <nav aria-label="Хлебные крошки">
+        <ol>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li aria-current="page">Проверка возраста</li>
+        </ol>
+    </nav>
+
+    <h2>Проверка возраста и дня недели</h2>
+    <p>Введите вашу дату рождения, чтобы узнать возраст и день недели.</p>
+
+    <hr>
+
+    <section id="age-check-section" aria-labelledby="age-check-heading">
+        <h3 id="age-check-heading">Калькулятор</h3>
+        
+        <div style="max-width: 500px; margin: 0 auto; background: #fbf9f4; padding: 30px; border: 1px solid #dfd2af; border-radius: 8px; text-align: center;">
+            <div style="margin-bottom: 20px;">
+                <label for="birth-date-input" style="display: block; font-weight: 700; margin-bottom: 10px; font-size: 1.1rem;">Ваша дата рождения:</label>
+                <input type="date" id="birth-date-input" style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1.1rem;">
+            </div>
+
+            <button type="button" id="check-age-btn" style="background: var(--gradient-gold); color: #112340; border: none; padding: 14px 30px; border-radius: 6px; font-weight: 700; font-size: 1rem; cursor: pointer; width: 100%; transition: all 0.3s;">
+                Узнать результат
+            </button>
+
+            <!-- Блок для вывода результата на странице -->
+            <div id="age-result-block" style="display: none; margin-top: 25px; padding: 20px; border-radius: 6px; text-align: left; line-height: 1.6;">
+                <!-- Сюда JS вставит текст -->
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/age-check.js' %}"></script>
+{% endblock %}

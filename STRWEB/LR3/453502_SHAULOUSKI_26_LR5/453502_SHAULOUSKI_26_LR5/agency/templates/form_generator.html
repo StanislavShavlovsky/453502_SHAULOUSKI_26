@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Генератор форм — EliteEstate{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="Лабораторная работа: генератор элементов формы (Вариант 26 - password).">
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block page_nav %}
+    <nav aria-label="Навигация по разделам страницы">
+        <ul>
+            <li><a href="#generator-section">Генератор</a></li>
+            <li><a href="#generated-elements">Созданные элементы</a></li>
+        </ul>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <nav aria-label="Хлебные крошки">
+        <ol>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li aria-current="page">Генератор форм</li>
+        </ol>
+    </nav>
+
+    <h2>Генератор элементов формы (Вариант 26)</h2>
+    <p>Создание полей <code>&lt;input type="password"&gt;</code> с настройкой атрибутов.</p>
+
+    <hr>
+
+    <section id="generator-section" aria-labelledby="generator-heading">
+        <h3 id="generator-heading">Панель управления</h3>
+        
+        <div style="margin-bottom: 20px; padding: 15px; background: #fbf9f4; border: 1px solid #dfd2af; border-radius: 6px;">
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 1.1rem; cursor: pointer; font-weight: 700;">
+                <input type="checkbox" id="toggle-generator" style="width: 20px; height: 20px; accent-color: var(--color-accent);">
+                Включить генератор форм
+            </label>
+        </div>
+
+        <div id="generator-controls" style="display: none; background: #fff; padding: 20px; border: 1px solid #dfd2af; border-radius: 6px; margin-bottom: 30px;">
+            <h4>Настройка атрибутов (input type="password")</h4>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                <div>
+                    <label for="attr-name" style="display: block; margin-bottom: 5px; font-weight: 600;">Атрибут name *</label>
+                    <input type="text" id="attr-name" placeholder="Например: user_password" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div>
+                    <label for="attr-placeholder" style="display: block; margin-bottom: 5px; font-weight: 600;">Атрибут placeholder</label>
+                    <input type="text" id="attr-placeholder" placeholder="Введите пароль..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div>
+                    <label for="attr-minlength" style="display: block; margin-bottom: 5px; font-weight: 600;">minlength</label>
+                    <input type="number" id="attr-minlength" placeholder="Мин. длина" min="0" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div>
+                    <label for="attr-maxlength" style="display: block; margin-bottom: 5px; font-weight: 600;">maxlength</label>
+                    <input type="number" id="attr-maxlength" placeholder="Макс. длина" min="0" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div style="grid-column: span 2;">
+                    <label for="attr-pattern" style="display: block; margin-bottom: 5px; font-weight: 600;">pattern (регулярное выражение)</label>
+                    <input type="text" id="attr-pattern" placeholder="Например: [A-Za-z0-9]{8,}" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div style="grid-column: span 2;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="attr-required" style="width: 18px; height: 18px; accent-color: var(--color-accent);">
+                        <span style="font-weight: 600;">Атрибут required (обязательное поле)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="generator-errors" style="color: red; font-size: 0.85rem; margin-bottom: 15px;"></div>
+
+            <button type="button" id="btn-generate" style="background: var(--gradient-gold); color: #112340; border: none; padding: 12px 24px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 1rem; transition: all 0.3s;">
+                ⚙️ Сгенерировать элемент
+            </button>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="generated-elements" aria-labelledby="elements-heading">
+        <h3 id="elements-heading">Созданные элементы</h3>
+        <div id="elements-container" style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+        </div>
+        <p id="empty-message" style="text-align: center; color: #88909d; font-style: italic; margin-top: 20px;">Пока не создано ни одного элемента.</p>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/form-generator.js' %}"></script>
+{% endblock %}

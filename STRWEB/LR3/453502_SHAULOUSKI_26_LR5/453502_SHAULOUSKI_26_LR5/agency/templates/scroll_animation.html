@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Анимация при скролле (Вариант 26) — EliteEstate{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="Лабораторная работа: анимация при прокрутке (параллакс, дома, лупа).">
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/scroll-animation.css' %}">
+{% endblock %}
+
+{% block content %}
+    <nav aria-label="Хлебные крошки">
+        <ol>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li aria-current="page">Анимация при скролле</li>
+        </ol>
+    </nav>
+
+    <h2>Магия недвижимости: Параллакс и Лупа</h2>
+    <p>Прокрутите страницу вниз, чтобы увидеть, как дома разъезжаются, а увеличительное стекло исследует детали.</p>
+
+    <hr>
+
+
+    <section id="parallax-section">
+        <div class="parallax-container">
+            <div class="house house-left" data-speed="0.2">
+                <img src="{% static 'images/house1.png' %}" alt="Дом 1" class="house-img">
+            </div>
+
+            <div class="house house-center" data-speed="0.1">
+                <img src="{% static 'images/house2.png' %}" alt="Дом 2" class="house-img">
+            </div>
+
+            <div class="house house-right" data-speed="0.3">
+                <img src="{% static 'images/house3.png' %}" alt="Дом 3" class="house-img">
+            </div>
+
+            <div class="magnifier" id="magnifier">
+                <img src="{% static 'images/magnifier.png' %}" alt="Лупа" class="magnifier-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="fade-section">
+        <h3>Почему выбирают нас?</h3>
+        <div class="fade-container">
+            <div class="fade-item">🏠 Более 10 лет на рынке</div>
+            <div class="fade-item">📈 Тысячи довольных клиентов</div>
+            <div class="fade-item">🔑 Индивидуальный подход</div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/scroll-animation.js' %}"></script>
+{% endblock %}

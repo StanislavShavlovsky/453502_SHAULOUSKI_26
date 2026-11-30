@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Аналитика рынка — EliteEstate{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="Аналитика рынка недвижимости — визуализация данных, графики, средние цены в агентстве EliteEstate.">
+    <meta property="og:title" content="Аналитика рынка — EliteEstate">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/statistics.css' %}">
+{% endblock %}
+
+{% block content %}
+    <nav aria-label="Хлебные крошки">
+        <ol>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li aria-current="page">Аналитика рынка</li>
+        </ol>
+    </nav>
+
+    <h2>Аналитика рынка недвижимости</h2>
+    <p>Автоматический расчёт показателей и визуализация данных на основе текущего состояния базы данных.</p>
+
+    <section aria-labelledby="rate-heading">
+        <h3 id="rate-heading">Курс валют</h3>
+        <p><strong>Курс НБРБ (USD/BYN):</strong> <mark>{{ usd_rate }} за $1</mark></p>
+        <p><em>*Вся аналитика ниже приведена в USD ($).</em></p>
+    </section>
+
+    <hr>
+
+    {% if chart_pie %}
+    <section aria-labelledby="pie-heading">
+        <h3 id="pie-heading">Структура каталога объектов</h3>
+        <figure>
+            <img src="data:image/png;base64,{{ chart_pie }}" alt="Круговая диаграмма долей типов недвижимости" width="600" loading="lazy">
+            <figcaption>Распределение объектов недвижимости по типам</figcaption>
+        </figure>
+    </section>
+    <hr>
+    {% endif %}
+
+    {% if chart_bar %}
+    <section aria-labelledby="bar-heading">
+        <h3 id="bar-heading">Сравнение средних цен</h3>
+        <figure>
+            <img src="data:image/png;base64,{{ chart_bar }}" alt="Столбчатая диаграмма средних цен по типам недвижимости" width="700" loading="lazy">
+            <figcaption>Средние цены по типам недвижимости</figcaption>
+        </figure>
+    </section>
+    <hr>
+    {% endif %}
+
+    {% if chart_line %}
+    <section aria-labelledby="line-heading">
+        <h3 id="line-heading">Рыночный тренд стоимости</h3>
+        <figure>
+            <img src="data:image/png;base64,{{ chart_line }}" alt="Линейный график тренда стоимости" width="700" loading="lazy">
+            <figcaption>Динамика изменения стоимости объектов на рынке</figcaption>
+        </figure>
+    </section>
+    <hr>
+    {% endif %}
+
+    <section aria-labelledby="summary-heading">
+        <h3 id="summary-heading">Сводные показатели</h3>
+        <table border="1">
+            <caption>Ключевые метрики рынка</caption>
+            <thead><tr><th id="sum-param" scope="col">Показатель</th><th id="sum-value" scope="col">Значение</th></tr></thead>
+            <tbody>
+                <tr><td headers="sum-param">Курс НБРБ (USD/BYN)</td><td headers="sum-value">{{ usd_rate }}</td></tr>
+                <tr><td headers="sum-param">Всего объектов в каталоге</td><td headers="sum-value">{{ total_properties|default:"—" }}</td></tr>
+                <tr><td headers="sum-param">Средняя цена объекта</td><td headers="sum-value">${{ avg_price|default:"—" }}</td></tr>
+                <tr><td headers="sum-param">Медианная цена объекта</td><td headers="sum-value">${{ median_price|default:"—" }}</td></tr>
+                <tr><td headers="sum-param">Самая дорогая категория</td><td headers="sum-value">{{ most_expensive_type|default:"—" }}</td></tr>
+                <tr><td headers="sum-param">Самая популярная категория</td><td headers="sum-value">{{ most_popular_type|default:"—" }}</td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="2" headers="sum-param">Данные обновляются автоматически при загрузке страницы.</td></tr></tfoot>
+        </table>
+    </section>
+
+    <hr>
+
+    <aside aria-labelledby="explanation-heading">
+        <h3 id="explanation-heading">О методике расчёта</h3>
+        <dl>
+            <dt><dfn>Средняя цена</dfn></dt><dd>Сумма стоимостей всех объектов, делённая на их количество.</dd>
+            <dt><dfn>Медианная цена</dfn></dt><dd>Значение, которое делит упорядоченный список цен пополам.</dd>
+            <dt><dfn>Популярный тип</dfn></dt><dd>Тип недвижимости с наибольшим количеством объектов в каталоге.</dd>
+            <dt><dfn><abbr title="Национальный банк Республики Беларусь">НБРБ</abbr></dfn></dt><dd>Источник официального курса валют для пересчёта цен.</dd>
+        </dl>
+    </aside>
+
+    <hr>
+
+    <nav aria-label="Навигация по странице">
+        <p><a href="{% url 'property_list' %}">← Вернуться в каталог объектов</a></p>
+    </nav>
+{% endblock %}

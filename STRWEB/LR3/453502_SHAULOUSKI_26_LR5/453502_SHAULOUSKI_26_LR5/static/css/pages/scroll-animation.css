@@ -1,0 +1,115 @@
+/* =========================================
+   СТИЛИ ДЛЯ АНИМАЦИИ ПРИ СКРОЛЛЕ (ЛР3, Задание 11)
+   ========================================= */
+
+#parallax-section {
+    position: relative;
+    width: 100%;
+    height: 80vh; /* Высота секции, чтобы было что скроллить */
+    min-height: 500px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #e8f0fe 0%, #faf8f4 100%);
+    border-radius: var(--radius-lg);
+    margin: var(--spacing-lg) 0;
+    border: 1px solid #dfd2af;
+}
+
+/* --- Дома --- */
+.house {
+    position: absolute;
+    bottom: 10%;
+    transition: transform 0.1s ease-out; /* Плавность для JS */
+    will-change: transform;
+    z-index: 2;
+}
+
+/* Позиционирование домов */
+.house-left {
+    left: 10%;
+}
+
+.house-center {
+    left: 50%;
+    transform: translateX(-50%); /* Центрируем картинку */
+    bottom: 5%; /* Центральный дом чуть ниже */
+    z-index: 3; /* Он должен быть на переднем плане */
+}
+
+.house-right {
+    right: 10%;
+}
+
+/* Сама картинка дома */
+.house-img {
+    width: 200px; /* Размер дома, можешь подстроить под свои картинки */
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2)); /* Красивая тень под домом */
+}
+
+/* Делаем центральный дом чуть больше */
+.house-center .house-img {
+    width: 260px;
+}
+
+/* --- Лупа --- */
+.magnifier {
+    position: absolute;
+    top: 10%;
+    left: 20%;
+    width: 120px;
+    height: 120px;
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+    z-index: 10;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.3));
+}
+
+.magnifier-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* --- Появление элементов (Fade In) --- */
+#fade-section {
+    margin: var(--spacing-lg) 0;
+    text-align: center;
+}
+
+.fade-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.fade-item {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #dfd2af;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #112340;
+    opacity: 0; /* Изначально скрыты */
+    transform: translateY(30px); /* Сдвинуты вниз */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Темная тема */
+body.dark-theme #parallax-section {
+    background: linear-gradient(180deg, #1a2233 0%, #0f1419 100%);
+    border-color: #2a3548;
+}
+body.dark-theme .fade-item {
+    background: #1a2233;
+    color: #f0d67a;
+    border-color: #2a3548;
+}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Вход — EliteEstate{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="Вход в личный кабинет агентства недвижимости EliteEstate.">
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+    <nav aria-label="Хлебные крошки">
+        <ol>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li aria-current="page">Вход</li>
+        </ol>
+    </nav>
+
+    <article>
+        <header>
+            <h2>Вход в личный кабинет</h2>
+            <p>Введите логин и пароль для доступа к личному кабинету.</p>
+        </header>
+
+        {% if form.non_field_errors %}
+        <section role="alert" aria-labelledby="login-error-heading">
+            <h3 id="login-error-heading">Ошибка входа</h3>
+            <p><mark>Неверный логин или пароль.</mark></p>
+            <ul>{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        </section>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}" novalidate>
+            {% csrf_token %}
+            <fieldset>
+                <legend>Учётные данные</legend>
+                <p>
+                    <label for="id_username">Логин:</label>
+                    <input type="text" id="id_username" name="username" placeholder="Введите логин" maxlength="150" autocomplete="username" autofocus required>
+                    {% if form.username.errors %}<span role="alert">{{ form.username.errors.0 }}</span>{% endif %}
+                </p>
+                <p>
+                    <label for="id_password">Пароль:</label>
+                    <input type="password" id="id_password" name="password" placeholder="Введите пароль" maxlength="128" autocomplete="current-password" required>
+                    {% if form.password.errors %}<span role="alert">{{ form.password.errors.0 }}</span>{% endif %}
+                </p>
+            </fieldset>
+            <p><button type="submit">Войти</button></p>
+        </form>
+
+        <hr>
+
+        <aside aria-labelledby="register-link-heading">
+            <h3 id="register-link-heading">Ещё нет аккаунта?</h3>
+            <p><a href="{% url 'register' %}"><button type="button">Зарегистрироваться</button></a></p>
+            <p>Забыли пароль? Напишите нам: <a href="mailto:info@eliteestate.by">info@eliteestate.by</a>.</p>
+        </aside>
+    </article>
+{% endblock %}

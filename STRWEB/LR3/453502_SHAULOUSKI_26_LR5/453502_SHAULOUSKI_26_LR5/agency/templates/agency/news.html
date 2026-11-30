@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Новости и статьи — {{ company_info.name|default:'EliteEstate' }}{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="Новости и аналитика рынка недвижимости от агентства EliteEstate — тренды, обзоры, прогнозы экспертов.">
+    <meta name="keywords" content="новости недвижимости, аналитика, обзоры, EliteEstate">
+    <meta property="og:title" content="Новости и аналитика — {{ company_info.name|default:'EliteEstate' }}">
+    <meta property="og:description" content="Актуальные тренды рынка недвижимости, обзоры и прогнозы экспертов.">
+    <meta property="og:type" content="website">
+    {% if company_info.logo %}<meta property="og:image" content="{{ company_info.logo.url }}">{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/articles.css' %}">
+{% endblock %}
+
+{% block content %}
+    <nav aria-label="Хлебные крошки">
+        <ol>
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li aria-current="page">Новости и статьи</li>
+        </ol>
+    </nav>
+
+    <h2>Новости и аналитика</h2>
+    <p>Актуальные тренды рынка недвижимости, обзоры и прогнозы экспертов.</p>
+
+    {% if perms.agency.add_article %}
+    <p><a href="{% url 'article_create' %}"><button type="button">+ Добавить новость</button></a></p>
+    {% endif %}
+
+    {% if messages %}
+    <section aria-label="Сообщения">
+        <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    <hr>
+
+    <section aria-labelledby="news-list-heading">
+        <h3 id="news-list-heading" hidden>Список новостей</h3>
+        {% if articles %}
+        <ul>
+            {% for article in articles %}
+            <li>
+                <article>
+                    <h4><a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a></h4>
+                    <p>Дата публикации: <time datetime="{{ article.published_date|date:'Y-m-d' }}">{{ article.published_date|date:"d.m.Y" }}</time></p>
+                    {% if article.image %}
+                    <figure>
+                        <a href="{% url 'article_detail' article.pk %}"><img src="{{ article.image.url }}" alt="Иллюстрация к новости «{{ article.title }}»" width="300" loading="lazy"></a>
+                        <figcaption>{{ article.title }}</figcaption>
+                    </figure>
+                    {% endif %}
+                    <p class="article-excerpt">
+                        {% if article.short_description %}{{ article.short_description }}{% else %}{{ article.content|truncatewords:20 }}{% endif %}
+                    </p>
+                    <footer>
+                        <p>
+                            <a href="{% url 'article_detail' article.pk %}">Читать далее →</a>
+                            {% if perms.agency.change_article or perms.agency.delete_article %}
+                                |
+                                {% if perms.agency.change_article %}<a href="{% url 'article_update' article.pk %}">Редактировать</a>{% endif %}
+                                {% if perms.agency.delete_article %}| <a href="{% url 'article_delete' article.pk %}">Удалить</a>{% endif %}
+                            {% endif %}
+                        </p>
+                    </footer>
+                </article>
+                <hr>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p><em>На данный момент нет опубликованных новостей.</em></p>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    {% if articles %}
+    <section aria-labelledby="summary-heading">
+        <h3 id="summary-heading">Сводная таблица публикаций</h3>
+        <table border="1">
+            <caption>Все новости и статьи в ленте</caption>
+            <thead>
+                <tr>
+                    <th id="n-num" scope="col">№</th>
+                    <th id="n-title" scope="col">Заголовок</th>
+                    <th id="n-date" scope="col">Дата публикации</th>
+                    <th id="n-short" scope="col">Краткое содержание</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for article in articles %}
+                <tr>
+                    <td headers="n-num">{{ forloop.counter }}</td>
+                    <td headers="n-title"><a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a></td>
+                    <td headers="n-date"><time datetime="{{ article.published_date|date:'Y-m-d' }}">{{ article.published_date|date:"d.m.Y" }}</time></td>
+                    <td headers="n-short">{{ article.short_description|default:article.content|truncatewords:10 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot><tr><td colspan="4" headers="n-title">Всего публикаций: <strong>{{ articles|length }}</strong></td></tr></tfoot>
+        </table>
+    </section>
+    {% endif %}
+{% endblock %}
